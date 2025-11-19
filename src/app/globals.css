@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Twitter Blue - Vibrant & High Contrast */
+  --color-primary: #1A8CD8;
+  /* Slightly deeper, more vibrant blue */
+  --color-primary-hover: #177CC0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Divine Stone Palette - Richer & Warmer */
+  --color-stone-50: #FAF7F2;
+  --color-stone-100: #F0EBE0;
+  /* More distinct beige */
+  --color-stone-200: #E3D5B5;
+  /* Saturated warm beige */
+  --color-stone-300: #D4C5A9;
+  --color-stone-400: #B0A084;
+  --color-stone-500: #8C8270;
+  --color-stone-800: #2D2822;
+  /* Much darker for sharp text contrast */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-surface: #FFFCF5;
+  /* Brighter, warmer background */
+  --color-surface-glass: rgba(255, 252, 245, 0.9);
+
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-fade-in: fadeIn 1s ease-out forwards;
+  --animate-slide-up: slideUp 1s ease-out forwards;
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
   }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+:root {
+  --background: #FFFCF5;
+  /* Brighter, warmer divine off-white */
+  --foreground: #2D2822;
+  /* Sharp, deep stone gray for text */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle Grain Texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* Stone Card Utilities */
+.stone-card {
+  background: var(--color-stone-100);
+  border: 1px solid var(--color-stone-200);
+  box-shadow:
+    0 4px 20px -2px rgba(74, 69, 62, 0.1),
+    0 2px 8px -2px rgba(74, 69, 62, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stone-card:hover {
+  box-shadow:
+    0 10px 30px -4px rgba(74, 69, 62, 0.15),
+    0 4px 12px -2px rgba(74, 69, 62, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.stone-glass {
+  background: rgba(253, 251, 247, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-stone-200);
+}
+
+/* Typography Utilities */
+.text-stone-dark {
+  color: var(--color-stone-800);
+}
+
+.text-primary-solid {
+  color: var(--color-primary);
 }
